@@ -61,100 +61,74 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ============================================
-    // No Button Evasion Logic
-    // - Button stays next to Yes button initially
-    // - Moves away when cursor approaches
-    // - Wraps around screen edges
+    // No Button - Moves away when clicked
     // ============================================
-    const detectionRadius = 80; // Distance to detect cursor
-    const movePixels = 30; // Pixels to move away
-    
+    const moveDistance = 100; // How far to move when clicked
     let currentBtnX = null;
     let currentBtnY = null;
     let hasMovedOnce = false;
 
-    function moveNoButton(mouseX, mouseY) {
-        // Get current button position
-        const rect = noBtn.getBoundingClientRect();
-        const btnWidth = rect.width;
-        const btnHeight = rect.height;
+    function moveNoButtonRandomly() {
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+        const padding = 20;
         
-        // If first time, use current position
+        // Get initial position if first time
         if (!hasMovedOnce) {
+            const rect = noBtn.getBoundingClientRect();
             currentBtnX = rect.left;
             currentBtnY = rect.top;
-        }
-        
-        // Button center
-        const btnCenterX = (hasMovedOnce ? currentBtnX : rect.left) + btnWidth / 2;
-        const btnCenterY = (hasMovedOnce ? currentBtnY : rect.top) + btnHeight / 2;
-        
-        // Calculate distance from mouse to button center
-        const distX = mouseX - btnCenterX;
-        const distY = mouseY - btnCenterY;
-        const distance = Math.sqrt(distX * distX + distY * distY);
-        
-        // Move if cursor is close enough
-        if (distance < detectionRadius && distance > 0) {
             hasMovedOnce = true;
-            
-            // Direction away from mouse (normalized)
-            const dirX = -distX / distance;
-            const dirY = -distY / distance;
-            
-            // Calculate new position
-            let newX = currentBtnX + dirX * movePixels;
-            let newY = currentBtnY + dirY * movePixels;
-            
-            // Wrap around screen edges (Pac-Man style)
-            const screenWidth = window.innerWidth;
-            const screenHeight = window.innerHeight;
-            
-            if (newX < -btnWidth) {
-                newX = screenWidth;
-            } else if (newX > screenWidth) {
-                newX = -btnWidth + 10;
-            }
-            
-            if (newY < -btnHeight) {
-                newY = screenHeight;
-            } else if (newY > screenHeight) {
-                newY = -btnHeight + 10;
-            }
-            
-            // Update position
-            currentBtnX = newX;
-            currentBtnY = newY;
-            
-            // Apply fixed positioning
-            noBtn.style.position = 'fixed';
-            noBtn.style.left = currentBtnX + 'px';
-            noBtn.style.top = currentBtnY + 'px';
-            noBtn.style.margin = '0';
-            noBtn.style.zIndex = '50';
-            noBtn.style.transition = 'left 0.12s ease-out, top 0.12s ease-out';
         }
+        
+        // Random angle
+        const angle = Math.random() * Math.PI * 2;
+        
+        // Calculate new position
+        let newX = currentBtnX + Math.cos(angle) * moveDistance;
+        let newY = currentBtnY + Math.sin(angle) * moveDistance;
+        
+        // Keep within screen bounds (with wrapping)
+        if (newX < -btnWidth / 2) {
+            newX = screenWidth - btnWidth / 2;
+        } else if (newX > screenWidth - btnWidth / 2) {
+            newX = -btnWidth / 2 + padding;
+        }
+        
+        if (newY < padding) {
+            newY = screenHeight - btnHeight - padding;
+        } else if (newY > screenHeight - btnHeight - padding) {
+            newY = padding;
+        }
+        
+        // Update position
+        currentBtnX = newX;
+        currentBtnY = newY;
+        
+        // Apply new position
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = currentBtnX + 'px';
+        noBtn.style.top = currentBtnY + 'px';
+        noBtn.style.margin = '0';
+        noBtn.style.zIndex = '50';
+        noBtn.style.transition = 'left 0.2s ease-out, top 0.2s ease-out';
     }
 
-    // Track mouse movement constantly
-    document.addEventListener('mousemove', (e) => {
-        if (!questionPage.classList.contains('hidden')) {
-            moveNoButton(e.clientX, e.clientY);
-        }
+    // No button click handler - just move away
+    noBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        moveNoButtonRandomly();
     });
 
-    // Touch events for mobile
-    document.addEventListener('touchmove', (e) => {
-        if (!questionPage.classList.contains('hidden') && e.touches.length > 0) {
-            moveNoButton(e.touches[0].clientX, e.touches[0].clientY);
-        }
-    }, { passive: true });
-
-    document.addEventListener('touchstart', (e) => {
-        if (!questionPage.classList.contains('hidden') && e.touches.length > 0) {
-            moveNoButton(e.touches[0].clientX, e.touches[0].clientY);
-        }
-    }, { passive: true });
+    // Touch handler for mobile
+    noBtn.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        moveNoButtonRandomly();
+    });
 
     // ============================================
     // Yes Button Click Handler
@@ -172,7 +146,6 @@ document.addEventListener('DOMContentLoaded', () => {
             celebrationVideo.muted = false;
             celebrationVideo.play().catch(e => {
                 console.log('Video autoplay failed, trying muted:', e);
-                // If autoplay fails, try muted autoplay
                 celebrationVideo.muted = true;
                 celebrationVideo.play();
             });
@@ -270,48 +243,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ============================================
-    // Prevent No Button from being clicked
-    // ============================================
-    noBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        
-        if (!hasMovedOnce) {
-            const rect = noBtn.getBoundingClientRect();
-            currentBtnX = rect.left;
-            currentBtnY = rect.top;
-            hasMovedOnce = true;
-        }
-        
-        // Move in random direction
-        const angle = Math.random() * Math.PI * 2;
-        currentBtnX += Math.cos(angle) * movePixels * 2;
-        currentBtnY += Math.sin(angle) * movePixels * 2;
-        
-        // Wrap
-        const screenWidth = window.innerWidth;
-        const screenHeight = window.innerHeight;
-        const btnWidth = noBtn.offsetWidth;
-        const btnHeight = noBtn.offsetHeight;
-        
-        if (currentBtnX < -btnWidth) currentBtnX = screenWidth;
-        else if (currentBtnX > screenWidth) currentBtnX = -btnWidth + 10;
-        if (currentBtnY < -btnHeight) currentBtnY = screenHeight;
-        else if (currentBtnY > screenHeight) currentBtnY = -btnHeight + 10;
-        
-        noBtn.style.position = 'fixed';
-        noBtn.style.left = currentBtnX + 'px';
-        noBtn.style.top = currentBtnY + 'px';
-        noBtn.style.margin = '0';
-        noBtn.style.zIndex = '50';
-    });
-
-    noBtn.addEventListener('touchend', (e) => {
-        e.preventDefault();
-        noBtn.click();
-    });
-
-    // ============================================
     // Window resize handler
     // ============================================
     window.addEventListener('resize', () => {
@@ -319,18 +250,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ============================================
-    // Sparkle effect on mouse move
+    // Sparkle effect on mouse/touch move
     // ============================================
     let lastSparkleTime = 0;
     const sparkleDelay = 100;
     
-    document.addEventListener('mousemove', (e) => {
+    function handleSparkle(x, y) {
         const now = Date.now();
         if (now - lastSparkleTime > sparkleDelay) {
             lastSparkleTime = now;
-            createSparkle(e.clientX, e.clientY);
+            createSparkle(x, y);
         }
-    });
+    }
+    
+    document.addEventListener('mousemove', (e) => handleSparkle(e.clientX, e.clientY));
+    document.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+            handleSparkle(e.touches[0].clientX, e.touches[0].clientY);
+        }
+    }, { passive: true });
 
     function createSparkle(x, y) {
         const sparkle = document.createElement('div');
