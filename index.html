@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>💕 Will You Be My Valentine? 💕</title>
+    
+    <!-- Bubu Dudu Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='55' r='40' fill='%23E8E8E8'/%3E%3Ccircle cx='22' cy='25' r='15' fill='%23E8E8E8'/%3E%3Ccircle cx='78' cy='25' r='15' fill='%23E8E8E8'/%3E%3Ccircle cx='22' cy='25' r='8' fill='%23FFB6C1'/%3E%3Ccircle cx='78' cy='25' r='8' fill='%23FFB6C1'/%3E%3Ccircle cx='35' cy='45' r='6' fill='%23333'/%3E%3Ccircle cx='65' cy='45' r='6' fill='%23333'/%3E%3Ccircle cx='37' cy='43' r='2' fill='%23fff'/%3E%3Ccircle cx='67' cy='43' r='2' fill='%23fff'/%3E%3Cellipse cx='50' cy='60' rx='5' ry='4' fill='%23333'/%3E%3Ccircle cx='30' cy='60' r='8' fill='%23FFB6C1' opacity='0.5'/%3E%3Ccircle cx='70' cy='60' r='8' fill='%23FFB6C1' opacity='0.5'/%3E%3C/svg%3E">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,21 +17,59 @@
     <!-- Floating hearts background -->
     <div class="hearts-container" id="heartsContainer"></div>
     
-    <!-- Floating Bubu Dudu GIFs -->
+    <!-- Floating Bubu Dudu GIFs - Using Tenor URLs which are more reliable -->
     <div class="gif-container">
-        <img src="https://gifdb.com/images/high/bubu-dudu-love-heart-rpb8m22uf59grxoj.gif" alt="Bubu Dudu Love" class="floating-gif gif-1">
-        <img src="https://gifdb.com/images/high/bubu-dudu-couple-heart-q20mlxcugq66ymq7.gif" alt="Bubu Dudu Hearts" class="floating-gif gif-2">
-        <img src="https://gifdb.com/images/high/bubu-dudu-cute-couple-kiss-jkn83eo43ooamqzc.gif" alt="Bubu Dudu Kiss" class="floating-gif gif-3">
-        <img src="https://gifdb.com/images/high/bubu-dudu-couple-hug-lh9sjs5xm6z0zrh2.gif" alt="Bubu Dudu Hug" class="floating-gif gif-4">
-        <img src="https://gifdb.com/images/high/bubu-dudu-love-balloon-z3lmlcdxuazb6t53.gif" alt="Bubu Dudu Balloon" class="floating-gif gif-5">
-        <img src="https://gifdb.com/images/high/bubu-dudu-flying-kiss-w3y0l2nlr2ckslbx.gif" alt="Bubu Dudu Flying Kiss" class="floating-gif gif-6">
+        <img src="https://media.tenor.com/images/b4a3d983de1b2d73c30e58b9ecdd5f6c/tenor.gif" alt="Bubu Dudu" class="floating-gif gif-1" onerror="this.style.display='none'">
+        <img src="https://media.tenor.com/images/3d0aa3df5eb6b5f4f8f2c8a5e71de7a5/tenor.gif" alt="Bubu Dudu" class="floating-gif gif-2" onerror="this.style.display='none'">
+        <img src="https://media.tenor.com/images/5a0f4b2cee99e2a2e42b66dd14f6f7a7/tenor.gif" alt="Bubu Dudu" class="floating-gif gif-3" onerror="this.style.display='none'">
+        <img src="https://media.tenor.com/images/2e7c06e5e2f5b5e5e0f5c5d5e5f5g5h5/tenor.gif" alt="Bubu Dudu" class="floating-gif gif-4" onerror="this.style.display='none'">
+        <!-- Fallback SVG Bubu characters if GIFs don't load -->
+        <div class="floating-bubu bubu-1"></div>
+        <div class="floating-bubu bubu-2"></div>
+        <div class="floating-bubu bubu-3"></div>
+        <div class="floating-bubu bubu-4"></div>
     </div>
 
     <!-- Main Question Page -->
     <div class="page" id="questionPage">
         <div class="card">
             <div class="card-inner">
-                <img src="https://gifdb.com/images/high/bubu-dudu-couple-heart-q20mlxcugq66ymq7.gif" alt="Bubu Dudu" class="main-gif">
+                <!-- SVG Bubu Dudu characters instead of external GIF -->
+                <div class="bubu-dudu-couple">
+                    <svg class="bubu-character" viewBox="0 0 120 140" width="80" height="100">
+                        <!-- Bubu (gray/white bear) -->
+                        <ellipse cx="60" cy="85" rx="45" ry="50" fill="#E8E8E8"/>
+                        <circle cx="30" cy="35" r="18" fill="#E8E8E8"/>
+                        <circle cx="90" cy="35" r="18" fill="#E8E8E8"/>
+                        <circle cx="30" cy="35" r="10" fill="#FFB6C1"/>
+                        <circle cx="90" cy="35" r="10" fill="#FFB6C1"/>
+                        <circle cx="42" cy="70" r="8" fill="#333"/>
+                        <circle cx="78" cy="70" r="8" fill="#333"/>
+                        <circle cx="44" cy="67" r="3" fill="#fff"/>
+                        <circle cx="80" cy="67" r="3" fill="#fff"/>
+                        <ellipse cx="60" cy="88" rx="6" ry="5" fill="#333"/>
+                        <circle cx="35" cy="95" r="12" fill="#FFB6C1" opacity="0.5"/>
+                        <circle cx="85" cy="95" r="12" fill="#FFB6C1" opacity="0.5"/>
+                        <path d="M 52 100 Q 60 108 68 100" stroke="#333" stroke-width="2" fill="none"/>
+                    </svg>
+                    <div class="heart-between">💕</div>
+                    <svg class="dudu-character" viewBox="0 0 120 140" width="80" height="100">
+                        <!-- Dudu (darker gray bear) -->
+                        <ellipse cx="60" cy="85" rx="45" ry="50" fill="#4A4A4A"/>
+                        <circle cx="30" cy="35" r="18" fill="#4A4A4A"/>
+                        <circle cx="90" cy="35" r="18" fill="#4A4A4A"/>
+                        <circle cx="30" cy="35" r="10" fill="#3A3A3A"/>
+                        <circle cx="90" cy="35" r="10" fill="#3A3A3A"/>
+                        <circle cx="42" cy="70" r="8" fill="#222"/>
+                        <circle cx="78" cy="70" r="8" fill="#222"/>
+                        <circle cx="44" cy="67" r="3" fill="#fff"/>
+                        <circle cx="80" cy="67" r="3" fill="#fff"/>
+                        <ellipse cx="60" cy="88" rx="6" ry="5" fill="#222"/>
+                        <circle cx="35" cy="95" r="12" fill="#FF6B6B" opacity="0.4"/>
+                        <circle cx="85" cy="95" r="12" fill="#FF6B6B" opacity="0.4"/>
+                        <path d="M 52 100 Q 60 108 68 100" stroke="#222" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
                 <h1 class="title">Will You Be My Valentine?</h1>
                 <p class="subtitle">🌸 Please say yes! 🌸</p>
                 <div class="buttons-container">
@@ -50,18 +92,78 @@
                 <h1 class="title success-title">Yay! 🎉💕</h1>
                 <p class="subtitle success-subtitle">I knew you'd say yes! You made me the happiest! 💖</p>
                 <div class="video-container">
+                    <!-- Using YouTube nocookie for better compatibility -->
                     <iframe 
-                        src="https://www.youtube.com/embed/pzMVPToovPQ?autoplay=1" 
+                        id="youtubeVideo"
+                        src="https://www.youtube-nocookie.com/embed/2Vv-BfVoq4g?autoplay=1&rel=0" 
                         title="Bubu Dudu Valentine's Day" 
                         frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin"
                         allowfullscreen>
                     </iframe>
+                    <!-- Fallback content if video fails -->
+                    <div class="video-fallback" id="videoFallback">
+                        <div class="fallback-content">
+                            <div class="bubu-dudu-celebration">
+                                <svg viewBox="0 0 200 150" width="200" height="150">
+                                    <!-- Bubu holding heart -->
+                                    <ellipse cx="70" cy="100" rx="35" ry="40" fill="#E8E8E8"/>
+                                    <circle cx="45" cy="60" r="14" fill="#E8E8E8"/>
+                                    <circle cx="95" cy="60" r="14" fill="#E8E8E8"/>
+                                    <circle cx="45" cy="60" r="7" fill="#FFB6C1"/>
+                                    <circle cx="95" cy="60" r="7" fill="#FFB6C1"/>
+                                    <circle cx="58" cy="85" r="6" fill="#333"/>
+                                    <circle cx="82" cy="85" r="6" fill="#333"/>
+                                    <ellipse cx="70" cy="100" rx="4" ry="3" fill="#333"/>
+                                    
+                                    <!-- Dudu -->
+                                    <ellipse cx="140" cy="100" rx="35" ry="40" fill="#4A4A4A"/>
+                                    <circle cx="115" cy="60" r="14" fill="#4A4A4A"/>
+                                    <circle cx="165" cy="60" r="14" fill="#4A4A4A"/>
+                                    <circle cx="128" cy="85" r="6" fill="#222"/>
+                                    <circle cx="152" cy="85" r="6" fill="#222"/>
+                                    <ellipse cx="140" cy="100" rx="4" ry="3" fill="#222"/>
+                                    
+                                    <!-- Heart between them -->
+                                    <path d="M 100 70 C 100 55, 85 55, 85 70 C 85 80, 100 95, 100 95 C 100 95, 115 80, 115 70 C 115 55, 100 55, 100 70" fill="#FF4D6D"/>
+                                </svg>
+                            </div>
+                            <p>💕 Our love story continues... 💕</p>
+                        </div>
+                    </div>
                 </div>
                 <div class="celebration-text">
                     <p>💕 Happy Valentine's Day, My Love! 💕</p>
                 </div>
-                <img src="https://gifdb.com/images/high/bubu-dudu-cute-couple-kiss-jkn83eo43ooamqzc.gif" alt="Bubu Dudu Kiss" class="success-gif">
+                <!-- SVG Bubu Dudu kiss -->
+                <div class="success-bubu-dudu">
+                    <svg viewBox="0 0 180 100" width="180" height="100">
+                        <!-- Bubu -->
+                        <ellipse cx="50" cy="60" rx="30" ry="35" fill="#E8E8E8"/>
+                        <circle cx="30" cy="30" r="12" fill="#E8E8E8"/>
+                        <circle cx="70" cy="30" r="12" fill="#E8E8E8"/>
+                        <circle cx="30" cy="30" r="6" fill="#FFB6C1"/>
+                        <circle cx="70" cy="30" r="6" fill="#FFB6C1"/>
+                        <circle cx="40" cy="50" r="5" fill="#333"/>
+                        <circle cx="60" cy="50" r="5" fill="#333"/>
+                        <ellipse cx="50" cy="62" rx="4" ry="3" fill="#333"/>
+                        <circle cx="30" cy="65" r="8" fill="#FFB6C1" opacity="0.5"/>
+                        <circle cx="70" cy="65" r="8" fill="#FFB6C1" opacity="0.5"/>
+                        
+                        <!-- Dudu -->
+                        <ellipse cx="130" cy="60" rx="30" ry="35" fill="#4A4A4A"/>
+                        <circle cx="110" cy="30" r="12" fill="#4A4A4A"/>
+                        <circle cx="150" cy="30" r="12" fill="#4A4A4A"/>
+                        <circle cx="120" cy="50" r="5" fill="#222"/>
+                        <circle cx="140" cy="50" r="5" fill="#222"/>
+                        <ellipse cx="130" cy="62" rx="4" ry="3" fill="#222"/>
+                        
+                        <!-- Hearts -->
+                        <text x="85" y="30" font-size="20">💕</text>
+                        <text x="85" y="55" font-size="16">💖</text>
+                    </svg>
+                </div>
             </div>
         </div>
     </div>

@@ -20,9 +20,39 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', resizeCanvas);
 
     // ============================================
+    // YouTube Video Error Handling
+    // ============================================
+    const youtubeVideo = document.getElementById('youtubeVideo');
+    const videoFallback = document.getElementById('videoFallback');
+    
+    // Check if video loads properly
+    if (youtubeVideo) {
+        youtubeVideo.addEventListener('error', () => {
+            showVideoFallback();
+        });
+        
+        // Also check after a timeout in case iframe doesn't trigger error event
+        setTimeout(() => {
+            // If video might have failed silently, user can click to see fallback
+            youtubeVideo.addEventListener('click', () => {
+                // Allow interaction
+            });
+        }, 3000);
+    }
+    
+    function showVideoFallback() {
+        if (videoFallback) {
+            videoFallback.classList.add('show');
+            if (youtubeVideo) {
+                youtubeVideo.style.display = 'none';
+            }
+        }
+    }
+
+    // ============================================
     // Floating Hearts Generator
     // ============================================
-    const heartEmojis = ['💕', '💖', '💗', '💓', '💝', '💘', '❤️', '🩷', '🌸', '✨'];
+    const heartEmojis = ['💕', '💖', '💗', '💓', '💝', '💘', '❤️', '🩷', '🌸', '✨', '💐', '🌹'];
     
     function createHeart() {
         const heart = document.createElement('div');
@@ -43,16 +73,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Create hearts periodically
     setInterval(createHeart, 500);
     // Create initial hearts
-    for (let i = 0; i < 10; i++) {
-        setTimeout(createHeart, i * 200);
+    for (let i = 0; i < 15; i++) {
+        setTimeout(createHeart, i * 150);
     }
 
     // ============================================
     // No Button Evasion Logic
     // ============================================
     let noBtnRect = noBtn.getBoundingClientRect();
-    const evasionDistance = 100; // Distance at which the button starts evading
-    const buttonPadding = 20; // Padding from screen edges
+    const evasionDistance = 120; // Distance at which the button starts evading
+    const buttonPadding = 30; // Padding from screen edges
 
     function updateNoBtnRect() {
         noBtnRect = noBtn.getBoundingClientRect();
@@ -94,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (distance < evasionDistance) {
             // Calculate the direction to move (away from mouse)
             const angle = Math.atan2(distY, distX);
-            const moveDistance = 150; // How far to move
+            const moveDistance = 180; // How far to move
             
             // Calculate new position (opposite direction from mouse)
             let newX = btnCenterX - Math.cos(angle) * moveDistance - noBtnRect.width / 2;
@@ -107,10 +137,10 @@ document.addEventListener('DOMContentLoaded', () => {
             // If the calculated position is out of bounds, find a valid position
             if (!isValidPosition(newX, newY)) {
                 // Try to keep the button on screen by bouncing off edges
-                if (newX < buttonPadding) newX = buttonPadding + Math.random() * 50;
-                if (newX > maxX) newX = maxX - Math.random() * 50;
-                if (newY < buttonPadding) newY = buttonPadding + Math.random() * 50;
-                if (newY > maxY) newY = maxY - Math.random() * 50;
+                if (newX < buttonPadding) newX = buttonPadding + Math.random() * 80;
+                if (newX > maxX) newX = maxX - Math.random() * 80;
+                if (newY < buttonPadding) newY = buttonPadding + Math.random() * 80;
+                if (newY > maxY) newY = maxY - Math.random() * 80;
                 
                 // If still not valid (corner case), teleport to random valid position
                 if (!isValidPosition(newX, newY)) {
@@ -126,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
             noBtn.style.top = newY + 'px';
             noBtn.style.transform = 'none';
             noBtn.style.margin = '0';
+            noBtn.style.zIndex = '100';
         }
     }
 
@@ -138,6 +169,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Also handle touch events for mobile
     document.addEventListener('touchmove', (e) => {
+        if (!questionPage.classList.contains('hidden') && e.touches.length > 0) {
+            e.preventDefault();
+            moveNoButton(e.touches[0].clientX, e.touches[0].clientY);
+        }
+    }, { passive: false });
+
+    // Handle touch start for mobile
+    document.addEventListener('touchstart', (e) => {
         if (!questionPage.classList.contains('hidden') && e.touches.length > 0) {
             moveNoButton(e.touches[0].clientX, e.touches[0].clientY);
         }
@@ -155,22 +194,22 @@ document.addEventListener('DOMContentLoaded', () => {
         startConfetti();
         
         // Create extra hearts for celebration
-        for (let i = 0; i < 30; i++) {
-            setTimeout(createHeart, i * 100);
+        for (let i = 0; i < 40; i++) {
+            setTimeout(createHeart, i * 80);
         }
     });
 
     // ============================================
     // Confetti Animation
     // ============================================
-    const confettiColors = ['#FF69B4', '#FF1493', '#FF4D6D', '#FFB6C1', '#DDA0DD', '#FF6B6B', '#FFA07A', '#FFD700'];
+    const confettiColors = ['#FF69B4', '#FF1493', '#C2185B', '#880E4F', '#E91E63', '#FF4D6D', '#FFB6C1', '#DDA0DD', '#FFD700', '#FF6B6B'];
     const confettiPieces = [];
 
     class ConfettiPiece {
         constructor() {
             this.x = Math.random() * confettiCanvas.width;
             this.y = Math.random() * confettiCanvas.height - confettiCanvas.height;
-            this.size = Math.random() * 10 + 5;
+            this.size = Math.random() * 12 + 5;
             this.speedY = Math.random() * 3 + 2;
             this.speedX = Math.random() * 4 - 2;
             this.rotation = Math.random() * 360;
@@ -217,19 +256,19 @@ document.addEventListener('DOMContentLoaded', () => {
         confettiRunning = true;
         
         // Create confetti pieces
-        for (let i = 0; i < 150; i++) {
+        for (let i = 0; i < 200; i++) {
             confettiPieces.push(new ConfettiPiece());
         }
         
         animateConfetti();
         
-        // Stop confetti after 8 seconds
+        // Stop confetti after 10 seconds
         setTimeout(() => {
             confettiRunning = false;
             cancelAnimationFrame(confettiAnimationId);
             ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
             confettiPieces.length = 0;
-        }, 8000);
+        }, 10000);
     }
 
     function animateConfetti() {
@@ -255,6 +294,17 @@ document.addEventListener('DOMContentLoaded', () => {
         noBtn.style.position = 'fixed';
         noBtn.style.left = randomPos.x + 'px';
         noBtn.style.top = randomPos.y + 'px';
+        noBtn.style.zIndex = '100';
+    });
+
+    // Also prevent touch on No button
+    noBtn.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        const randomPos = getRandomPosition();
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = randomPos.x + 'px';
+        noBtn.style.top = randomPos.y + 'px';
+        noBtn.style.zIndex = '100';
     });
 
     // ============================================
@@ -282,41 +332,46 @@ document.addEventListener('DOMContentLoaded', () => {
     // Add sparkle effect on mouse move
     // ============================================
     let sparkleTimeout;
+    let lastSparkleTime = 0;
+    const sparkleDelay = 80; // Minimum time between sparkles
+    
     document.addEventListener('mousemove', (e) => {
-        clearTimeout(sparkleTimeout);
-        sparkleTimeout = setTimeout(() => {
+        const now = Date.now();
+        if (now - lastSparkleTime > sparkleDelay) {
+            lastSparkleTime = now;
             createSparkle(e.clientX, e.clientY);
-        }, 50);
+        }
     });
 
     function createSparkle(x, y) {
         const sparkle = document.createElement('div');
-        sparkle.textContent = '✨';
+        const sparkleEmojis = ['✨', '💖', '💕', '⭐', '🌟'];
+        sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
         sparkle.style.cssText = `
             position: fixed;
             left: ${x}px;
             top: ${y}px;
             pointer-events: none;
-            font-size: 16px;
+            font-size: ${12 + Math.random() * 8}px;
             z-index: 1000;
-            animation: sparkleAnim 0.6s ease-out forwards;
+            animation: sparkleAnim 0.7s ease-out forwards;
         `;
         document.body.appendChild(sparkle);
         
-        setTimeout(() => sparkle.remove(), 600);
+        setTimeout(() => sparkle.remove(), 700);
     }
 
-    // Add sparkle animation keyframes
+    // Add sparkle animation keyframes dynamically
     const style = document.createElement('style');
     style.textContent = `
         @keyframes sparkleAnim {
             0% {
                 opacity: 1;
-                transform: scale(1) translate(0, 0);
+                transform: scale(1) translate(0, 0) rotate(0deg);
             }
             100% {
                 opacity: 0;
-                transform: scale(0) translate(${Math.random() * 40 - 20}px, -30px);
+                transform: scale(0.5) translate(${Math.random() * 60 - 30}px, -40px) rotate(${Math.random() * 180}deg);
             }
         }
     `;

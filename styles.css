@@ -1,20 +1,24 @@
 /* ============================================
    Bubu Dudu Valentine's Day Website Styles
+   DARK PINK ROMANTIC THEME
    ============================================ */
 
 :root {
-    --pink-light: #FFE4EC;
-    --pink-medium: #FFB6C1;
-    --pink-dark: #FF69B4;
-    --pink-deep: #FF1493;
+    /* Dark Pink Color Palette */
+    --pink-darkest: #880E4F;
+    --pink-darker: #AD1457;
+    --pink-dark: #C2185B;
+    --pink-medium: #D81B60;
+    --pink-accent: #E91E63;
+    --pink-light: #F06292;
     --red-love: #FF4D6D;
     --red-heart: #E63946;
-    --purple-soft: #DDA0DD;
-    --peach: #FFDAB9;
-    --cream: #FFF5EE;
+    --purple-deep: #6A1B9A;
+    --purple-soft: #AB47BC;
+    --cream: #FFF0F5;
     --white: #FFFFFF;
-    --shadow-pink: rgba(255, 105, 180, 0.3);
-    --shadow-deep: rgba(255, 20, 147, 0.4);
+    --shadow-pink: rgba(216, 27, 96, 0.4);
+    --shadow-deep: rgba(136, 14, 79, 0.5);
 }
 
 * {
@@ -23,20 +27,22 @@
     box-sizing: border-box;
 }
 
-/* Custom Bubu Cursor */
+/* Custom Bubu Cursor - Accurate Bubu face (light gray bear with pink cheeks) */
 body {
     font-family: 'Quicksand', sans-serif;
     min-height: 100vh;
     overflow: hidden;
+    /* Dark pink gradient background */
     background: linear-gradient(135deg, 
-        #FFE4EC 0%, 
-        #FFB6C1 25%, 
-        #FFC0CB 50%, 
-        #FFB6C1 75%, 
-        #FFE4EC 100%);
+        #880E4F 0%, 
+        #AD1457 25%, 
+        #C2185B 50%, 
+        #AD1457 75%, 
+        #880E4F 100%);
     background-size: 400% 400%;
     animation: gradientShift 15s ease infinite;
-    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="14" r="12" fill="%23B8B8B8"/><circle cx="11" cy="11" r="3" fill="%23333"/><circle cx="21" cy="11" r="3" fill="%23333"/><circle cx="12" cy="12" r="1" fill="%23fff"/><circle cx="22" cy="12" r="1" fill="%23fff"/><ellipse cx="16" cy="17" rx="2" ry="1.5" fill="%23333"/><circle cx="9" cy="16" r="2.5" fill="%23FFB6C1" opacity="0.7"/><circle cx="23" cy="16" r="2.5" fill="%23FFB6C1" opacity="0.7"/><circle cx="6" cy="8" r="4" fill="%23B8B8B8"/><circle cx="26" cy="8" r="4" fill="%23B8B8B8"/><path d="M 3 2 L 6 6" stroke="%23FF69B4" stroke-width="2" stroke-linecap="round"/></svg>') 3 2, auto;
+    /* Bubu cursor - light gray bear face with pink cheeks and ears */
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="18" r="12" fill="%23E8E8E8"/><circle cx="6" cy="8" r="5" fill="%23E8E8E8"/><circle cx="26" cy="8" r="5" fill="%23E8E8E8"/><circle cx="6" cy="8" r="3" fill="%23FFB6C1"/><circle cx="26" cy="8" r="3" fill="%23FFB6C1"/><circle cx="11" cy="15" r="2.5" fill="%23333"/><circle cx="21" cy="15" r="2.5" fill="%23333"/><circle cx="11.5" cy="14" r="1" fill="%23fff"/><circle cx="21.5" cy="14" r="1" fill="%23fff"/><ellipse cx="16" cy="20" rx="2" ry="1.5" fill="%23333"/><circle cx="8" cy="21" r="3" fill="%23FFB6C1" opacity="0.6"/><circle cx="24" cy="21" r="3" fill="%23FFB6C1" opacity="0.6"/><path d="M 0 0 L 3 4" stroke="%23FF69B4" stroke-width="2" stroke-linecap="round"/></svg>') 1 1, auto;
 }
 
 @keyframes gradientShift {
@@ -61,7 +67,8 @@ body {
     position: absolute;
     font-size: 20px;
     animation: floatUp 8s ease-in-out infinite;
-    opacity: 0.6;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
 }
 
 @keyframes floatUp {
@@ -70,10 +77,10 @@ body {
         opacity: 0;
     }
     10% {
-        opacity: 0.6;
+        opacity: 0.7;
     }
     90% {
-        opacity: 0.6;
+        opacity: 0.7;
     }
     100% {
         transform: translateY(-100px) rotate(360deg) scale(1);
@@ -81,7 +88,7 @@ body {
     }
 }
 
-/* Floating Bubu Dudu GIFs */
+/* Floating Bubu Dudu GIFs Container */
 .gif-container {
     position: fixed;
     top: 0;
@@ -98,24 +105,40 @@ body {
     height: 80px;
     object-fit: contain;
     border-radius: 50%;
-    opacity: 0.85;
-    filter: drop-shadow(0 4px 8px rgba(255, 105, 180, 0.4));
+    opacity: 0.9;
+    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.3));
     animation: floatBounce 6s ease-in-out infinite;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 5px;
 }
 
 .gif-1 { top: 5%; left: 5%; animation-delay: 0s; }
 .gif-2 { top: 10%; right: 8%; animation-delay: 1s; }
 .gif-3 { bottom: 15%; left: 3%; animation-delay: 2s; }
 .gif-4 { bottom: 10%; right: 5%; animation-delay: 3s; }
-.gif-5 { top: 40%; left: 2%; animation-delay: 4s; }
-.gif-6 { top: 35%; right: 3%; animation-delay: 5s; }
+
+/* Fallback SVG Bubu characters */
+.floating-bubu {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="60" r="35" fill="%23E8E8E8"/><circle cx="25" cy="30" r="15" fill="%23E8E8E8"/><circle cx="75" cy="30" r="15" fill="%23E8E8E8"/><circle cx="25" cy="30" r="8" fill="%23FFB6C1"/><circle cx="75" cy="30" r="8" fill="%23FFB6C1"/><circle cx="38" cy="50" r="6" fill="%23333"/><circle cx="62" cy="50" r="6" fill="%23333"/><circle cx="39" cy="48" r="2" fill="%23fff"/><circle cx="63" cy="48" r="2" fill="%23fff"/><ellipse cx="50" cy="65" rx="5" ry="4" fill="%23333"/><circle cx="30" cy="70" r="10" fill="%23FFB6C1" opacity="0.5"/><circle cx="70" cy="70" r="10" fill="%23FFB6C1" opacity="0.5"/></svg>') no-repeat center;
+    background-size: contain;
+    animation: floatBounce 6s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.4));
+}
+
+.bubu-1 { top: 8%; left: 8%; animation-delay: 0.5s; }
+.bubu-2 { top: 15%; right: 10%; animation-delay: 1.5s; }
+.bubu-3 { bottom: 18%; left: 5%; animation-delay: 2.5s; }
+.bubu-4 { bottom: 12%; right: 8%; animation-delay: 3.5s; }
 
 @keyframes floatBounce {
     0%, 100% {
-        transform: translateY(0) scale(1);
+        transform: translateY(0) scale(1) rotate(-5deg);
     }
     50% {
-        transform: translateY(-20px) scale(1.05);
+        transform: translateY(-25px) scale(1.1) rotate(5deg);
     }
 }
 
@@ -137,19 +160,19 @@ body {
     display: none;
 }
 
-/* Main Card */
+/* Main Card - Glass morphism with dark pink theme */
 .card {
     background: linear-gradient(145deg, 
         rgba(255, 255, 255, 0.95) 0%, 
-        rgba(255, 228, 236, 0.95) 100%);
+        rgba(255, 240, 245, 0.95) 100%);
     border-radius: 30px;
     padding: 40px 50px;
     box-shadow: 
-        0 20px 60px var(--shadow-pink),
+        0 25px 80px var(--shadow-deep),
         0 0 0 4px var(--pink-medium),
-        inset 0 0 30px rgba(255, 255, 255, 0.5);
+        inset 0 0 40px rgba(255, 255, 255, 0.6);
     text-align: center;
-    max-width: 500px;
+    max-width: 520px;
     width: 100%;
     animation: cardPulse 3s ease-in-out infinite;
     position: relative;
@@ -159,18 +182,20 @@ body {
 .card::before {
     content: '';
     position: absolute;
-    top: -5px;
-    left: -5px;
-    right: -5px;
-    bottom: -5px;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
     background: linear-gradient(45deg, 
+        var(--pink-darkest), 
         var(--pink-dark), 
         var(--red-love), 
-        var(--pink-deep), 
-        var(--purple-soft));
-    border-radius: 35px;
+        var(--purple-deep),
+        var(--pink-darkest));
+    background-size: 300% 300%;
+    border-radius: 36px;
     z-index: -1;
-    animation: borderGlow 3s ease-in-out infinite;
+    animation: borderGlow 4s ease-in-out infinite;
 }
 
 @keyframes cardPulse {
@@ -178,18 +203,20 @@ body {
         transform: scale(1);
     }
     50% {
-        transform: scale(1.02);
+        transform: scale(1.015);
     }
 }
 
 @keyframes borderGlow {
     0%, 100% {
-        opacity: 0.7;
-        filter: blur(5px);
+        background-position: 0% 50%;
+        opacity: 0.8;
+        filter: blur(6px);
     }
     50% {
+        background-position: 100% 50%;
         opacity: 1;
-        filter: blur(8px);
+        filter: blur(10px);
     }
 }
 
@@ -197,24 +224,48 @@ body {
     position: relative;
 }
 
-/* Main GIF */
-.main-gif {
-    width: 150px;
-    height: 150px;
-    object-fit: contain;
+/* Bubu Dudu Couple SVG */
+.bubu-dudu-couple {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
     margin-bottom: 20px;
-    border-radius: 50%;
-    border: 4px solid var(--pink-medium);
-    box-shadow: 0 8px 25px var(--shadow-pink);
-    animation: bounce 2s ease-in-out infinite;
 }
 
-@keyframes bounce {
+.bubu-character, .dudu-character {
+    animation: characterBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+}
+
+.bubu-character {
+    animation-delay: 0s;
+}
+
+.dudu-character {
+    animation-delay: 0.3s;
+}
+
+.heart-between {
+    font-size: 28px;
+    animation: heartPulse 1s ease-in-out infinite;
+}
+
+@keyframes characterBounce {
     0%, 100% {
         transform: translateY(0);
     }
     50% {
-        transform: translateY(-10px);
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes heartPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
     }
 }
 
@@ -222,9 +273,9 @@ body {
 .title {
     font-family: 'Caveat', cursive;
     font-size: 3rem;
-    color: var(--red-heart);
+    color: var(--pink-darkest);
     margin-bottom: 10px;
-    text-shadow: 2px 2px 4px rgba(230, 57, 70, 0.2);
+    text-shadow: 2px 2px 4px rgba(136, 14, 79, 0.2);
     animation: titlePulse 2s ease-in-out infinite;
 }
 
@@ -239,9 +290,9 @@ body {
 
 .subtitle {
     font-size: 1.2rem;
-    color: var(--pink-deep);
+    color: var(--pink-dark);
     margin-bottom: 30px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 /* Buttons Container */
@@ -252,7 +303,7 @@ body {
     flex-wrap: wrap;
 }
 
-/* Buttons */
+/* Buttons with Bubu cursor */
 .btn {
     padding: 15px 40px;
     font-size: 1.2rem;
@@ -260,7 +311,7 @@ body {
     font-weight: 700;
     border: none;
     border-radius: 50px;
-    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="14" r="12" fill="%23B8B8B8"/><circle cx="11" cy="11" r="3" fill="%23333"/><circle cx="21" cy="11" r="3" fill="%23333"/><circle cx="12" cy="12" r="1" fill="%23fff"/><circle cx="22" cy="12" r="1" fill="%23fff"/><ellipse cx="16" cy="17" rx="2" ry="1.5" fill="%23333"/><circle cx="9" cy="16" r="2.5" fill="%23FFB6C1" opacity="0.7"/><circle cx="23" cy="16" r="2.5" fill="%23FFB6C1" opacity="0.7"/><circle cx="6" cy="8" r="4" fill="%23B8B8B8"/><circle cx="26" cy="8" r="4" fill="%23B8B8B8"/><path d="M 3 2 L 6 6" stroke="%23FF69B4" stroke-width="2" stroke-linecap="round"/></svg>') 3 2, pointer;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="18" r="12" fill="%23E8E8E8"/><circle cx="6" cy="8" r="5" fill="%23E8E8E8"/><circle cx="26" cy="8" r="5" fill="%23E8E8E8"/><circle cx="6" cy="8" r="3" fill="%23FFB6C1"/><circle cx="26" cy="8" r="3" fill="%23FFB6C1"/><circle cx="11" cy="15" r="2.5" fill="%23333"/><circle cx="21" cy="15" r="2.5" fill="%23333"/><circle cx="11.5" cy="14" r="1" fill="%23fff"/><circle cx="21.5" cy="14" r="1" fill="%23fff"/><ellipse cx="16" cy="20" rx="2" ry="1.5" fill="%23333"/><circle cx="8" cy="21" r="3" fill="%23FFB6C1" opacity="0.6"/><circle cx="24" cy="21" r="3" fill="%23FFB6C1" opacity="0.6"/><path d="M 0 0 L 3 4" stroke="%23FF69B4" stroke-width="2" stroke-linecap="round"/></svg>') 1 1, pointer;
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
@@ -270,21 +321,21 @@ body {
     background: linear-gradient(135deg, var(--pink-dark) 0%, var(--red-love) 100%);
     color: var(--white);
     box-shadow: 
-        0 8px 25px var(--shadow-deep),
-        0 0 20px rgba(255, 77, 109, 0.3);
+        0 8px 30px var(--shadow-deep),
+        0 0 25px rgba(255, 77, 109, 0.4);
     animation: yesButtonGlow 1.5s ease-in-out infinite;
 }
 
 @keyframes yesButtonGlow {
     0%, 100% {
         box-shadow: 
-            0 8px 25px var(--shadow-deep),
-            0 0 20px rgba(255, 77, 109, 0.3);
+            0 8px 30px var(--shadow-deep),
+            0 0 25px rgba(255, 77, 109, 0.4);
     }
     50% {
         box-shadow: 
-            0 8px 35px var(--shadow-deep),
-            0 0 40px rgba(255, 77, 109, 0.5);
+            0 8px 40px var(--shadow-deep),
+            0 0 50px rgba(255, 77, 109, 0.6);
     }
 }
 
@@ -323,14 +374,14 @@ body {
 }
 
 .btn-no {
-    background: linear-gradient(135deg, #E8E8E8 0%, #D0D0D0 100%);
-    color: #666;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #A0A0A0 0%, #808080 100%);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     transition: all 0.15s ease-out;
 }
 
 .btn-no:hover {
-    background: linear-gradient(135deg, #F0F0F0 0%, #E0E0E0 100%);
+    background: linear-gradient(135deg, #B0B0B0 0%, #909090 100%);
 }
 
 /* Success Page Styles */
@@ -355,7 +406,7 @@ body {
 
 .success-title {
     font-size: 3.5rem;
-    color: var(--red-heart);
+    color: var(--pink-darkest);
     animation: celebrateTitle 0.5s ease-out;
 }
 
@@ -373,7 +424,7 @@ body {
 
 .success-subtitle {
     font-size: 1.3rem;
-    color: var(--pink-deep);
+    color: var(--pink-dark);
     margin-bottom: 25px;
 }
 
@@ -384,8 +435,9 @@ body {
     margin-bottom: 20px;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 10px 30px var(--shadow-pink);
+    box-shadow: 0 10px 40px var(--shadow-deep);
     border: 4px solid var(--pink-medium);
+    background: linear-gradient(135deg, var(--pink-darkest), var(--purple-deep));
 }
 
 .video-container iframe {
@@ -397,10 +449,48 @@ body {
     border-radius: 16px;
 }
 
+/* Video fallback styling */
+.video-fallback {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--pink-darkest), var(--purple-deep));
+    border-radius: 16px;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-fallback.show {
+    display: flex;
+}
+
+.fallback-content {
+    text-align: center;
+    color: white;
+}
+
+.fallback-content p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    margin-top: 15px;
+}
+
+.bubu-dudu-celebration {
+    animation: celebrationBounce 1s ease-in-out infinite;
+}
+
+@keyframes celebrationBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
 .celebration-text {
     font-family: 'Caveat', cursive;
     font-size: 1.8rem;
-    color: var(--red-heart);
+    color: var(--pink-darkest);
     margin: 20px 0;
     animation: heartbeat 1s ease-in-out infinite;
 }
@@ -420,13 +510,13 @@ body {
     }
 }
 
-.success-gif {
-    width: 120px;
-    height: 120px;
-    object-fit: contain;
-    border-radius: 50%;
-    border: 3px solid var(--pink-medium);
-    margin-top: 10px;
+.success-bubu-dudu {
+    margin-top: 15px;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+}
+
+.success-bubu-dudu svg {
+    animation: characterBounce 2s ease-in-out infinite;
 }
 
 /* Confetti Canvas */
@@ -460,14 +550,18 @@ body {
         font-size: 1rem;
     }
     
-    .floating-gif {
+    .floating-gif, .floating-bubu {
         width: 50px;
         height: 50px;
     }
     
-    .main-gif {
-        width: 100px;
-        height: 100px;
+    .bubu-character, .dudu-character {
+        width: 60px;
+        height: 75px;
+    }
+    
+    .heart-between {
+        font-size: 20px;
     }
     
     .success-title {
@@ -483,22 +577,30 @@ body {
 .card::after {
     content: '✨';
     position: absolute;
-    font-size: 24px;
+    font-size: 28px;
     animation: twinkle 2s ease-in-out infinite;
-}
-
-.card::after {
-    top: -15px;
-    right: -15px;
+    top: -18px;
+    right: -18px;
 }
 
 @keyframes twinkle {
     0%, 100% {
-        opacity: 0.5;
+        opacity: 0.6;
         transform: scale(1) rotate(0deg);
     }
     50% {
         opacity: 1;
-        transform: scale(1.2) rotate(180deg);
+        transform: scale(1.3) rotate(180deg);
     }
+}
+
+/* Additional sparkle on other corner */
+.card-inner::before {
+    content: '💖';
+    position: absolute;
+    font-size: 24px;
+    top: -35px;
+    left: -25px;
+    animation: twinkle 2.5s ease-in-out infinite;
+    animation-delay: 0.5s;
 }
