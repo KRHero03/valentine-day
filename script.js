@@ -60,38 +60,63 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ============================================
-    // No Button Evasion Logic - SMOOTH MOVEMENT
-    // Button moves slightly away when cursor is nearby
+    // No Button Evasion Logic
+    // - Moves only a few pixels in opposite direction
+    // - Wraps around screen edges (Pac-Man style)
     // ============================================
-    let noBtnRect = noBtn.getBoundingClientRect();
-    const detectionRadius = 150; // Distance at which button detects cursor
-    const moveSpeed = 0.15; // How much the button moves (0-1, lower = smoother)
-    const minDistance = 80; // Minimum distance to maintain from cursor
-    const buttonPadding = 20; // Padding from screen edges
-
-    function updateNoBtnRect() {
-        noBtnRect = noBtn.getBoundingClientRect();
-    }
-
-    // Current button position (starts at original position)
+    const detectionRadius = 100; // Distance at which button detects cursor
+    const movePixels = 25; // How many pixels to move each time (small amount!)
+    
+    // Current button position
     let currentBtnX = null;
     let currentBtnY = null;
     let isPositioned = false;
+    let lastMoveTime = 0;
+    const moveDelay = 50; // Minimum ms between moves for smooth animation
 
     function initButtonPosition() {
         if (!isPositioned) {
-            updateNoBtnRect();
-            currentBtnX = noBtnRect.left;
-            currentBtnY = noBtnRect.top;
+            const rect = noBtn.getBoundingClientRect();
+            currentBtnX = rect.left;
+            currentBtnY = rect.top;
             isPositioned = true;
+            
+            // Set initial position
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = currentBtnX + 'px';
+            noBtn.style.top = currentBtnY + 'px';
+            noBtn.style.margin = '0';
+            noBtn.style.zIndex = '50';
         }
     }
 
-    function clamp(value, min, max) {
-        return Math.min(Math.max(value, min), max);
+    // Wrap position around screen edges (Pac-Man style)
+    function wrapPosition(x, y, btnWidth, btnHeight) {
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+        
+        // Wrap horizontally
+        if (x < -btnWidth) {
+            x = screenWidth; // Come from right side
+        } else if (x > screenWidth) {
+            x = -btnWidth; // Come from left side
+        }
+        
+        // Wrap vertically
+        if (y < -btnHeight) {
+            y = screenHeight; // Come from bottom
+        } else if (y > screenHeight) {
+            y = -btnHeight; // Come from top
+        }
+        
+        return { x, y };
     }
 
-    function moveNoButtonSmoothly(mouseX, mouseY) {
+    function moveNoButton(mouseX, mouseY) {
+        // Throttle movement for smoother animation
+        const now = Date.now();
+        if (now - lastMoveTime < moveDelay) return;
+        
         initButtonPosition();
         
         const btnWidth = noBtn.offsetWidth;
@@ -108,61 +133,50 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Only move if cursor is within detection radius
         if (distance < detectionRadius && distance > 0) {
-            // Calculate how much to move (more when closer)
-            const pushStrength = (detectionRadius - distance) / detectionRadius;
+            lastMoveTime = now;
             
-            // Direction away from mouse (normalized)
+            // Normalize direction (away from mouse)
             const dirX = -distX / distance;
             const dirY = -distY / distance;
             
-            // Calculate movement amount
-            const moveAmount = pushStrength * minDistance * moveSpeed;
+            // Move by a few pixels in the opposite direction
+            let newX = currentBtnX + dirX * movePixels;
+            let newY = currentBtnY + dirY * movePixels;
             
-            // Calculate target position
-            let targetX = currentBtnX + dirX * moveAmount;
-            let targetY = currentBtnY + dirY * moveAmount;
-            
-            // Screen bounds
-            const maxX = window.innerWidth - btnWidth - buttonPadding;
-            const maxY = window.innerHeight - btnHeight - buttonPadding;
-            
-            // Clamp to screen bounds
-            targetX = clamp(targetX, buttonPadding, maxX);
-            targetY = clamp(targetY, buttonPadding, maxY);
+            // Wrap around screen edges
+            const wrapped = wrapPosition(newX, newY, btnWidth, btnHeight);
+            newX = wrapped.x;
+            newY = wrapped.y;
             
             // Update current position
-            currentBtnX = targetX;
-            currentBtnY = targetY;
+            currentBtnX = newX;
+            currentBtnY = newY;
             
-            // Apply position
-            noBtn.style.position = 'fixed';
+            // Apply position with smooth transition
+            noBtn.style.transition = 'left 0.15s ease-out, top 0.15s ease-out';
             noBtn.style.left = currentBtnX + 'px';
             noBtn.style.top = currentBtnY + 'px';
-            noBtn.style.transform = 'none';
-            noBtn.style.margin = '0';
-            noBtn.style.zIndex = '50';
-            noBtn.style.transition = 'left 0.1s ease-out, top 0.1s ease-out';
         }
     }
 
     // Track mouse movement
     document.addEventListener('mousemove', (e) => {
         if (!questionPage.classList.contains('hidden')) {
-            moveNoButtonSmoothly(e.clientX, e.clientY);
+            moveNoButton(e.clientX, e.clientY);
         }
     });
 
     // Also handle touch events for mobile
     document.addEventListener('touchmove', (e) => {
         if (!questionPage.classList.contains('hidden') && e.touches.length > 0) {
-            moveNoButtonSmoothly(e.touches[0].clientX, e.touches[0].clientY);
+            moveNoButton(e.touches[0].clientX, e.touches[0].clientY);
         }
     }, { passive: true });
 
     // Handle touch start for mobile
     document.addEventListener('touchstart', (e) => {
         if (!questionPage.classList.contains('hidden') && e.touches.length > 0) {
-            moveNoButtonSmoothly(e.touches[0].clientX, e.touches[0].clientY);
+            moveNoButton(e.touches[0].clientX, e.touches[0].clientY);
         }
     }, { passive: true });
 
@@ -272,16 +286,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ============================================
-    // Prevent No Button from being clicked (extra safety)
+    // Prevent No Button from being clicked
     // ============================================
     noBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        // Just move slightly when clicked
+        // Move slightly when clicked
         initButtonPosition();
         const angle = Math.random() * Math.PI * 2;
-        const moveAmount = 50;
-        currentBtnX = clamp(currentBtnX + Math.cos(angle) * moveAmount, buttonPadding, window.innerWidth - noBtn.offsetWidth - buttonPadding);
-        currentBtnY = clamp(currentBtnY + Math.sin(angle) * moveAmount, buttonPadding, window.innerHeight - noBtn.offsetHeight - buttonPadding);
+        currentBtnX += Math.cos(angle) * movePixels;
+        currentBtnY += Math.sin(angle) * movePixels;
+        
+        const wrapped = wrapPosition(currentBtnX, currentBtnY, noBtn.offsetWidth, noBtn.offsetHeight);
+        currentBtnX = wrapped.x;
+        currentBtnY = wrapped.y;
+        
         noBtn.style.left = currentBtnX + 'px';
         noBtn.style.top = currentBtnY + 'px';
     });
@@ -291,9 +309,13 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         initButtonPosition();
         const angle = Math.random() * Math.PI * 2;
-        const moveAmount = 50;
-        currentBtnX = clamp(currentBtnX + Math.cos(angle) * moveAmount, buttonPadding, window.innerWidth - noBtn.offsetWidth - buttonPadding);
-        currentBtnY = clamp(currentBtnY + Math.sin(angle) * moveAmount, buttonPadding, window.innerHeight - noBtn.offsetHeight - buttonPadding);
+        currentBtnX += Math.cos(angle) * movePixels;
+        currentBtnY += Math.sin(angle) * movePixels;
+        
+        const wrapped = wrapPosition(currentBtnX, currentBtnY, noBtn.offsetWidth, noBtn.offsetHeight);
+        currentBtnX = wrapped.x;
+        currentBtnY = wrapped.y;
+        
         noBtn.style.left = currentBtnX + 'px';
         noBtn.style.top = currentBtnY + 'px';
     });
@@ -302,13 +324,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Window resize handler
     // ============================================
     window.addEventListener('resize', () => {
+        resizeCanvas();
+        // Keep button position valid after resize
         if (isPositioned) {
-            const maxX = window.innerWidth - noBtn.offsetWidth - buttonPadding;
-            const maxY = window.innerHeight - noBtn.offsetHeight - buttonPadding;
-            
-            currentBtnX = clamp(currentBtnX, buttonPadding, maxX);
-            currentBtnY = clamp(currentBtnY, buttonPadding, maxY);
-            
+            const wrapped = wrapPosition(currentBtnX, currentBtnY, noBtn.offsetWidth, noBtn.offsetHeight);
+            currentBtnX = wrapped.x;
+            currentBtnY = wrapped.y;
             noBtn.style.left = currentBtnX + 'px';
             noBtn.style.top = currentBtnY + 'px';
         }
