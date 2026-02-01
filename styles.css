@@ -195,6 +195,14 @@ body {
     display: none;
 }
 
+/* Success page needs to be scrollable for mobile */
+#successPage {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
 /* Main Card */
 .card {
     background: linear-gradient(145deg, 
@@ -400,6 +408,9 @@ body {
 .success-card {
     max-width: 650px;
     animation: successAppear 0.8s ease-out;
+    margin-top: auto;
+    margin-bottom: auto;
+    flex-shrink: 0;
 }
 
 @keyframes successAppear {
@@ -456,7 +467,6 @@ body {
     display: block;
     width: 100%;
     height: auto;
-    max-height: 60vh;
     border-radius: 16px;
     object-fit: contain;
     background: #000;
