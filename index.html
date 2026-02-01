@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Will You Be My Valentine? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Floating Bubu Dudu GIFs -->
+    <div class="gif-container">
+        <img src="https://gifdb.com/images/high/bubu-dudu-love-heart-rpb8m22uf59grxoj.gif" alt="Bubu Dudu Love" class="floating-gif gif-1">
+        <img src="https://gifdb.com/images/high/bubu-dudu-couple-heart-q20mlxcugq66ymq7.gif" alt="Bubu Dudu Hearts" class="floating-gif gif-2">
+        <img src="https://gifdb.com/images/high/bubu-dudu-cute-couple-kiss-jkn83eo43ooamqzc.gif" alt="Bubu Dudu Kiss" class="floating-gif gif-3">
+        <img src="https://gifdb.com/images/high/bubu-dudu-couple-hug-lh9sjs5xm6z0zrh2.gif" alt="Bubu Dudu Hug" class="floating-gif gif-4">
+        <img src="https://gifdb.com/images/high/bubu-dudu-love-balloon-z3lmlcdxuazb6t53.gif" alt="Bubu Dudu Balloon" class="floating-gif gif-5">
+        <img src="https://gifdb.com/images/high/bubu-dudu-flying-kiss-w3y0l2nlr2ckslbx.gif" alt="Bubu Dudu Flying Kiss" class="floating-gif gif-6">
+    </div>
+
+    <!-- Main Question Page -->
+    <div class="page" id="questionPage">
+        <div class="card">
+            <div class="card-inner">
+                <img src="https://gifdb.com/images/high/bubu-dudu-couple-heart-q20mlxcugq66ymq7.gif" alt="Bubu Dudu" class="main-gif">
+                <h1 class="title">Will You Be My Valentine?</h1>
+                <p class="subtitle">🌸 Please say yes! 🌸</p>
+                <div class="buttons-container">
+                    <button class="btn btn-yes" id="yesBtn">
+                        <span class="btn-text">Yes! 💖</span>
+                        <span class="btn-sparkle">✨</span>
+                    </button>
+                    <button class="btn btn-no" id="noBtn">
+                        <span class="btn-text">No 😢</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Page (shown when Yes is clicked) -->
+    <div class="page hidden" id="successPage">
+        <div class="card success-card">
+            <div class="card-inner">
+                <h1 class="title success-title">Yay! 🎉💕</h1>
+                <p class="subtitle success-subtitle">I knew you'd say yes! You made me the happiest! 💖</p>
+                <div class="video-container">
+                    <iframe 
+                        src="https://www.youtube.com/embed/pzMVPToovPQ?autoplay=1" 
+                        title="Bubu Dudu Valentine's Day" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="celebration-text">
+                    <p>💕 Happy Valentine's Day, My Love! 💕</p>
+                </div>
+                <img src="https://gifdb.com/images/high/bubu-dudu-cute-couple-kiss-jkn83eo43ooamqzc.gif" alt="Bubu Dudu Kiss" class="success-gif">
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti canvas for celebration -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
