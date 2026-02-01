@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const heartsContainer = document.getElementById('heartsContainer');
     const confettiCanvas = document.getElementById('confettiCanvas');
     const ctx = confettiCanvas.getContext('2d');
+    const bgMusic = document.getElementById('bgMusic');
+    const startOverlay = document.getElementById('startOverlay');
 
     // Set canvas size
     function resizeCanvas() {
@@ -20,34 +22,14 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', resizeCanvas);
 
     // ============================================
-    // YouTube Video Error Handling
+    // Start Overlay - Click to begin & play music
     // ============================================
-    const youtubeVideo = document.getElementById('youtubeVideo');
-    const videoFallback = document.getElementById('videoFallback');
-    
-    // Check if video loads properly
-    if (youtubeVideo) {
-        youtubeVideo.addEventListener('error', () => {
-            showVideoFallback();
-        });
-        
-        // Also check after a timeout in case iframe doesn't trigger error event
-        setTimeout(() => {
-            // If video might have failed silently, user can click to see fallback
-            youtubeVideo.addEventListener('click', () => {
-                // Allow interaction
-            });
-        }, 3000);
-    }
-    
-    function showVideoFallback() {
-        if (videoFallback) {
-            videoFallback.classList.add('show');
-            if (youtubeVideo) {
-                youtubeVideo.style.display = 'none';
-            }
-        }
-    }
+    startOverlay.addEventListener('click', () => {
+        startOverlay.classList.add('hidden');
+        // Start playing background music
+        bgMusic.volume = 0.5;
+        bgMusic.play().catch(e => console.log('Audio play failed:', e));
+    });
 
     // ============================================
     // Floating Hearts Generator
@@ -71,121 +53,126 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Create hearts periodically
-    setInterval(createHeart, 500);
+    setInterval(createHeart, 600);
     // Create initial hearts
-    for (let i = 0; i < 15; i++) {
-        setTimeout(createHeart, i * 150);
+    for (let i = 0; i < 12; i++) {
+        setTimeout(createHeart, i * 200);
     }
 
     // ============================================
-    // No Button Evasion Logic
+    // No Button Evasion Logic - SMOOTH MOVEMENT
+    // Button moves slightly away when cursor is nearby
     // ============================================
     let noBtnRect = noBtn.getBoundingClientRect();
-    const evasionDistance = 120; // Distance at which the button starts evading
-    const buttonPadding = 30; // Padding from screen edges
+    const detectionRadius = 150; // Distance at which button detects cursor
+    const moveSpeed = 0.15; // How much the button moves (0-1, lower = smoother)
+    const minDistance = 80; // Minimum distance to maintain from cursor
+    const buttonPadding = 20; // Padding from screen edges
 
     function updateNoBtnRect() {
         noBtnRect = noBtn.getBoundingClientRect();
     }
 
-    function getRandomPosition() {
-        const maxX = window.innerWidth - noBtn.offsetWidth - buttonPadding;
-        const maxY = window.innerHeight - noBtn.offsetHeight - buttonPadding;
-        return {
-            x: Math.random() * (maxX - buttonPadding) + buttonPadding,
-            y: Math.random() * (maxY - buttonPadding) + buttonPadding
-        };
+    // Current button position (starts at original position)
+    let currentBtnX = null;
+    let currentBtnY = null;
+    let isPositioned = false;
+
+    function initButtonPosition() {
+        if (!isPositioned) {
+            updateNoBtnRect();
+            currentBtnX = noBtnRect.left;
+            currentBtnY = noBtnRect.top;
+            isPositioned = true;
+        }
     }
 
-    function isValidPosition(x, y) {
-        // Check if position is within screen bounds
-        const width = noBtn.offsetWidth;
-        const height = noBtn.offsetHeight;
-        return (
-            x >= buttonPadding &&
-            x <= window.innerWidth - width - buttonPadding &&
-            y >= buttonPadding &&
-            y <= window.innerHeight - height - buttonPadding
-        );
+    function clamp(value, min, max) {
+        return Math.min(Math.max(value, min), max);
     }
 
-    function moveNoButton(mouseX, mouseY) {
-        updateNoBtnRect();
+    function moveNoButtonSmoothly(mouseX, mouseY) {
+        initButtonPosition();
         
-        const btnCenterX = noBtnRect.left + noBtnRect.width / 2;
-        const btnCenterY = noBtnRect.top + noBtnRect.height / 2;
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+        
+        // Button center
+        const btnCenterX = currentBtnX + btnWidth / 2;
+        const btnCenterY = currentBtnY + btnHeight / 2;
         
         // Calculate distance from mouse to button center
         const distX = mouseX - btnCenterX;
         const distY = mouseY - btnCenterY;
         const distance = Math.sqrt(distX * distX + distY * distY);
         
-        // If mouse is close enough, move the button away
-        if (distance < evasionDistance) {
-            // Calculate the direction to move (away from mouse)
-            const angle = Math.atan2(distY, distX);
-            const moveDistance = 180; // How far to move
+        // Only move if cursor is within detection radius
+        if (distance < detectionRadius && distance > 0) {
+            // Calculate how much to move (more when closer)
+            const pushStrength = (detectionRadius - distance) / detectionRadius;
             
-            // Calculate new position (opposite direction from mouse)
-            let newX = btnCenterX - Math.cos(angle) * moveDistance - noBtnRect.width / 2;
-            let newY = btnCenterY - Math.sin(angle) * moveDistance - noBtnRect.height / 2;
+            // Direction away from mouse (normalized)
+            const dirX = -distX / distance;
+            const dirY = -distY / distance;
             
-            // Ensure button stays within screen bounds
-            const maxX = window.innerWidth - noBtnRect.width - buttonPadding;
-            const maxY = window.innerHeight - noBtnRect.height - buttonPadding;
+            // Calculate movement amount
+            const moveAmount = pushStrength * minDistance * moveSpeed;
             
-            // If the calculated position is out of bounds, find a valid position
-            if (!isValidPosition(newX, newY)) {
-                // Try to keep the button on screen by bouncing off edges
-                if (newX < buttonPadding) newX = buttonPadding + Math.random() * 80;
-                if (newX > maxX) newX = maxX - Math.random() * 80;
-                if (newY < buttonPadding) newY = buttonPadding + Math.random() * 80;
-                if (newY > maxY) newY = maxY - Math.random() * 80;
-                
-                // If still not valid (corner case), teleport to random valid position
-                if (!isValidPosition(newX, newY)) {
-                    const randomPos = getRandomPosition();
-                    newX = randomPos.x;
-                    newY = randomPos.y;
-                }
-            }
+            // Calculate target position
+            let targetX = currentBtnX + dirX * moveAmount;
+            let targetY = currentBtnY + dirY * moveAmount;
             
-            // Apply the new position with smooth transition
+            // Screen bounds
+            const maxX = window.innerWidth - btnWidth - buttonPadding;
+            const maxY = window.innerHeight - btnHeight - buttonPadding;
+            
+            // Clamp to screen bounds
+            targetX = clamp(targetX, buttonPadding, maxX);
+            targetY = clamp(targetY, buttonPadding, maxY);
+            
+            // Update current position
+            currentBtnX = targetX;
+            currentBtnY = targetY;
+            
+            // Apply position
             noBtn.style.position = 'fixed';
-            noBtn.style.left = newX + 'px';
-            noBtn.style.top = newY + 'px';
+            noBtn.style.left = currentBtnX + 'px';
+            noBtn.style.top = currentBtnY + 'px';
             noBtn.style.transform = 'none';
             noBtn.style.margin = '0';
-            noBtn.style.zIndex = '100';
+            noBtn.style.zIndex = '50';
+            noBtn.style.transition = 'left 0.1s ease-out, top 0.1s ease-out';
         }
     }
 
     // Track mouse movement
     document.addEventListener('mousemove', (e) => {
         if (!questionPage.classList.contains('hidden')) {
-            moveNoButton(e.clientX, e.clientY);
+            moveNoButtonSmoothly(e.clientX, e.clientY);
         }
     });
 
     // Also handle touch events for mobile
     document.addEventListener('touchmove', (e) => {
         if (!questionPage.classList.contains('hidden') && e.touches.length > 0) {
-            e.preventDefault();
-            moveNoButton(e.touches[0].clientX, e.touches[0].clientY);
+            moveNoButtonSmoothly(e.touches[0].clientX, e.touches[0].clientY);
         }
-    }, { passive: false });
+    }, { passive: true });
 
     // Handle touch start for mobile
     document.addEventListener('touchstart', (e) => {
         if (!questionPage.classList.contains('hidden') && e.touches.length > 0) {
-            moveNoButton(e.touches[0].clientX, e.touches[0].clientY);
+            moveNoButtonSmoothly(e.touches[0].clientX, e.touches[0].clientY);
         }
-    });
+    }, { passive: true });
 
     // ============================================
     // Yes Button Click Handler
     // ============================================
     yesBtn.addEventListener('click', () => {
+        // Pause background music so user can watch video
+        bgMusic.pause();
+        
         // Hide question page, show success page
         questionPage.classList.add('hidden');
         successPage.classList.remove('hidden');
@@ -289,51 +276,49 @@ document.addEventListener('DOMContentLoaded', () => {
     // ============================================
     noBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        // Move button away when clicked (in case they somehow click it)
-        const randomPos = getRandomPosition();
-        noBtn.style.position = 'fixed';
-        noBtn.style.left = randomPos.x + 'px';
-        noBtn.style.top = randomPos.y + 'px';
-        noBtn.style.zIndex = '100';
+        // Just move slightly when clicked
+        initButtonPosition();
+        const angle = Math.random() * Math.PI * 2;
+        const moveAmount = 50;
+        currentBtnX = clamp(currentBtnX + Math.cos(angle) * moveAmount, buttonPadding, window.innerWidth - noBtn.offsetWidth - buttonPadding);
+        currentBtnY = clamp(currentBtnY + Math.sin(angle) * moveAmount, buttonPadding, window.innerHeight - noBtn.offsetHeight - buttonPadding);
+        noBtn.style.left = currentBtnX + 'px';
+        noBtn.style.top = currentBtnY + 'px';
     });
 
     // Also prevent touch on No button
     noBtn.addEventListener('touchend', (e) => {
         e.preventDefault();
-        const randomPos = getRandomPosition();
-        noBtn.style.position = 'fixed';
-        noBtn.style.left = randomPos.x + 'px';
-        noBtn.style.top = randomPos.y + 'px';
-        noBtn.style.zIndex = '100';
+        initButtonPosition();
+        const angle = Math.random() * Math.PI * 2;
+        const moveAmount = 50;
+        currentBtnX = clamp(currentBtnX + Math.cos(angle) * moveAmount, buttonPadding, window.innerWidth - noBtn.offsetWidth - buttonPadding);
+        currentBtnY = clamp(currentBtnY + Math.sin(angle) * moveAmount, buttonPadding, window.innerHeight - noBtn.offsetHeight - buttonPadding);
+        noBtn.style.left = currentBtnX + 'px';
+        noBtn.style.top = currentBtnY + 'px';
     });
 
     // ============================================
     // Window resize handler
     // ============================================
     window.addEventListener('resize', () => {
-        updateNoBtnRect();
-        // Make sure No button is still on screen after resize
-        const currentLeft = parseFloat(noBtn.style.left);
-        const currentTop = parseFloat(noBtn.style.top);
-        
-        if (currentLeft && currentTop) {
+        if (isPositioned) {
             const maxX = window.innerWidth - noBtn.offsetWidth - buttonPadding;
             const maxY = window.innerHeight - noBtn.offsetHeight - buttonPadding;
             
-            if (currentLeft > maxX || currentTop > maxY || currentLeft < buttonPadding || currentTop < buttonPadding) {
-                const randomPos = getRandomPosition();
-                noBtn.style.left = randomPos.x + 'px';
-                noBtn.style.top = randomPos.y + 'px';
-            }
+            currentBtnX = clamp(currentBtnX, buttonPadding, maxX);
+            currentBtnY = clamp(currentBtnY, buttonPadding, maxY);
+            
+            noBtn.style.left = currentBtnX + 'px';
+            noBtn.style.top = currentBtnY + 'px';
         }
     });
 
     // ============================================
     // Add sparkle effect on mouse move
     // ============================================
-    let sparkleTimeout;
     let lastSparkleTime = 0;
-    const sparkleDelay = 80; // Minimum time between sparkles
+    const sparkleDelay = 100;
     
     document.addEventListener('mousemove', (e) => {
         const now = Date.now();
@@ -347,18 +332,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const sparkle = document.createElement('div');
         const sparkleEmojis = ['✨', '💖', '💕', '⭐', '🌟'];
         sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+        const offsetX = (Math.random() - 0.5) * 20;
+        const offsetY = (Math.random() - 0.5) * 20;
         sparkle.style.cssText = `
             position: fixed;
-            left: ${x}px;
-            top: ${y}px;
+            left: ${x + offsetX}px;
+            top: ${y + offsetY}px;
             pointer-events: none;
-            font-size: ${12 + Math.random() * 8}px;
+            font-size: ${10 + Math.random() * 8}px;
             z-index: 1000;
-            animation: sparkleAnim 0.7s ease-out forwards;
+            animation: sparkleAnim 0.6s ease-out forwards;
         `;
         document.body.appendChild(sparkle);
         
-        setTimeout(() => sparkle.remove(), 700);
+        setTimeout(() => sparkle.remove(), 600);
     }
 
     // Add sparkle animation keyframes dynamically
@@ -371,7 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             100% {
                 opacity: 0;
-                transform: scale(0.5) translate(${Math.random() * 60 - 30}px, -40px) rotate(${Math.random() * 180}deg);
+                transform: scale(0.3) translate(${Math.random() * 40 - 20}px, -30px) rotate(${Math.random() * 180}deg);
             }
         }
     `;

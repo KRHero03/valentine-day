@@ -27,7 +27,7 @@
     box-sizing: border-box;
 }
 
-/* Custom Bubu Cursor - Accurate Bubu face (light gray bear with pink cheeks) */
+/* Custom Bubu Cursor - Accurate Bubu face: white/cream face, dark brown ears, black eyes, pink cheeks, brown mouth */
 body {
     font-family: 'Quicksand', sans-serif;
     min-height: 100vh;
@@ -41,14 +41,63 @@ body {
         #880E4F 100%);
     background-size: 400% 400%;
     animation: gradientShift 15s ease infinite;
-    /* Bubu cursor - light gray bear face with pink cheeks and ears */
-    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="18" r="12" fill="%23E8E8E8"/><circle cx="6" cy="8" r="5" fill="%23E8E8E8"/><circle cx="26" cy="8" r="5" fill="%23E8E8E8"/><circle cx="6" cy="8" r="3" fill="%23FFB6C1"/><circle cx="26" cy="8" r="3" fill="%23FFB6C1"/><circle cx="11" cy="15" r="2.5" fill="%23333"/><circle cx="21" cy="15" r="2.5" fill="%23333"/><circle cx="11.5" cy="14" r="1" fill="%23fff"/><circle cx="21.5" cy="14" r="1" fill="%23fff"/><ellipse cx="16" cy="20" rx="2" ry="1.5" fill="%23333"/><circle cx="8" cy="21" r="3" fill="%23FFB6C1" opacity="0.6"/><circle cx="24" cy="21" r="3" fill="%23FFB6C1" opacity="0.6"/><path d="M 0 0 L 3 4" stroke="%23FF69B4" stroke-width="2" stroke-linecap="round"/></svg>') 1 1, auto;
+    /* Bubu cursor - white/cream face, dark brown ears, black eyes, pink cheeks */
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="18" r="13" fill="%23FFFEF8" stroke="%23E8E0D8" stroke-width="0.5"/><circle cx="7" cy="7" r="4" fill="%234A3728"/><circle cx="25" cy="7" r="4" fill="%234A3728"/><circle cx="11" cy="15" r="2" fill="%232D2016"/><circle cx="21" cy="15" r="2" fill="%232D2016"/><path d="M 14 20 Q 16 18 18 20" stroke="%234A3728" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M 16 20 L 16 22" stroke="%234A3728" stroke-width="1" fill="none"/><ellipse cx="16" cy="24" rx="2.5" ry="1.5" fill="%23E8A0A0"/><circle cx="6" cy="20" r="3" fill="%23F5B5B5" opacity="0.8"/><circle cx="26" cy="20" r="3" fill="%23F5B5B5" opacity="0.8"/><circle cx="1" cy="1" r="1.5" fill="%23FF69B4"/></svg>') 1 1, auto;
 }
 
 @keyframes gradientShift {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
+}
+
+/* Start Overlay - Click to begin */
+.start-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #880E4F 0%, #C2185B 50%, #880E4F 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+.start-overlay.hidden {
+    display: none;
+}
+
+.start-content {
+    text-align: center;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.start-image {
+    width: 250px;
+    height: auto;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.start-text {
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
 }
 
 /* Floating Hearts Background */
@@ -101,44 +150,30 @@ body {
 
 .floating-gif {
     position: absolute;
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
-    border-radius: 50%;
-    opacity: 0.9;
-    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.3));
+    border-radius: 15px;
+    opacity: 0.95;
+    filter: drop-shadow(0 4px 15px rgba(255, 255, 255, 0.4));
     animation: floatBounce 6s ease-in-out infinite;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 5px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px;
 }
 
-.gif-1 { top: 5%; left: 5%; animation-delay: 0s; }
-.gif-2 { top: 10%; right: 8%; animation-delay: 1s; }
-.gif-3 { bottom: 15%; left: 3%; animation-delay: 2s; }
-.gif-4 { bottom: 10%; right: 5%; animation-delay: 3s; }
-
-/* Fallback SVG Bubu characters */
-.floating-bubu {
-    position: absolute;
-    width: 60px;
-    height: 60px;
-    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="60" r="35" fill="%23E8E8E8"/><circle cx="25" cy="30" r="15" fill="%23E8E8E8"/><circle cx="75" cy="30" r="15" fill="%23E8E8E8"/><circle cx="25" cy="30" r="8" fill="%23FFB6C1"/><circle cx="75" cy="30" r="8" fill="%23FFB6C1"/><circle cx="38" cy="50" r="6" fill="%23333"/><circle cx="62" cy="50" r="6" fill="%23333"/><circle cx="39" cy="48" r="2" fill="%23fff"/><circle cx="63" cy="48" r="2" fill="%23fff"/><ellipse cx="50" cy="65" rx="5" ry="4" fill="%23333"/><circle cx="30" cy="70" r="10" fill="%23FFB6C1" opacity="0.5"/><circle cx="70" cy="70" r="10" fill="%23FFB6C1" opacity="0.5"/></svg>') no-repeat center;
-    background-size: contain;
-    animation: floatBounce 6s ease-in-out infinite;
-    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.4));
-}
-
-.bubu-1 { top: 8%; left: 8%; animation-delay: 0.5s; }
-.bubu-2 { top: 15%; right: 10%; animation-delay: 1.5s; }
-.bubu-3 { bottom: 18%; left: 5%; animation-delay: 2.5s; }
-.bubu-4 { bottom: 12%; right: 8%; animation-delay: 3.5s; }
+.gif-1 { top: 3%; left: 3%; animation-delay: 0s; width: 90px; height: 90px; }
+.gif-2 { top: 5%; right: 5%; animation-delay: 1s; width: 100px; height: 100px; }
+.gif-3 { bottom: 20%; left: 2%; animation-delay: 2s; width: 85px; height: 85px; }
+.gif-4 { bottom: 5%; right: 3%; animation-delay: 3s; width: 95px; height: 95px; }
+.gif-5 { top: 45%; left: 1%; animation-delay: 1.5s; width: 80px; height: 80px; }
+.gif-6 { top: 40%; right: 2%; animation-delay: 2.5s; width: 85px; height: 85px; }
 
 @keyframes floatBounce {
     0%, 100% {
-        transform: translateY(0) scale(1) rotate(-5deg);
+        transform: translateY(0) scale(1) rotate(-3deg);
     }
     50% {
-        transform: translateY(-25px) scale(1.1) rotate(5deg);
+        transform: translateY(-20px) scale(1.05) rotate(3deg);
     }
 }
 
@@ -160,19 +195,19 @@ body {
     display: none;
 }
 
-/* Main Card - Glass morphism with dark pink theme */
+/* Main Card */
 .card {
     background: linear-gradient(145deg, 
-        rgba(255, 255, 255, 0.95) 0%, 
-        rgba(255, 240, 245, 0.95) 100%);
+        rgba(255, 255, 255, 0.97) 0%, 
+        rgba(255, 240, 245, 0.97) 100%);
     border-radius: 30px;
-    padding: 40px 50px;
+    padding: 35px 45px;
     box-shadow: 
         0 25px 80px var(--shadow-deep),
         0 0 0 4px var(--pink-medium),
         inset 0 0 40px rgba(255, 255, 255, 0.6);
     text-align: center;
-    max-width: 520px;
+    max-width: 480px;
     width: 100%;
     animation: cardPulse 3s ease-in-out infinite;
     position: relative;
@@ -203,7 +238,7 @@ body {
         transform: scale(1);
     }
     50% {
-        transform: scale(1.015);
+        transform: scale(1.01);
     }
 }
 
@@ -224,31 +259,17 @@ body {
     position: relative;
 }
 
-/* Bubu Dudu Couple SVG */
-.bubu-dudu-couple {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    margin-bottom: 20px;
+/* Main Bubu Image */
+.main-image-container {
+    margin-bottom: 15px;
 }
 
-.bubu-character, .dudu-character {
+.main-bubu-image {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
     animation: characterBounce 2s ease-in-out infinite;
-    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
-}
-
-.bubu-character {
-    animation-delay: 0s;
-}
-
-.dudu-character {
-    animation-delay: 0.3s;
-}
-
-.heart-between {
-    font-size: 28px;
-    animation: heartPulse 1s ease-in-out infinite;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.15));
 }
 
 @keyframes characterBounce {
@@ -256,25 +277,16 @@ body {
         transform: translateY(0);
     }
     50% {
-        transform: translateY(-8px);
-    }
-}
-
-@keyframes heartPulse {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.2);
+        transform: translateY(-10px);
     }
 }
 
 /* Typography */
 .title {
     font-family: 'Caveat', cursive;
-    font-size: 3rem;
+    font-size: 2.8rem;
     color: var(--pink-darkest);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     text-shadow: 2px 2px 4px rgba(136, 14, 79, 0.2);
     animation: titlePulse 2s ease-in-out infinite;
 }
@@ -284,14 +296,14 @@ body {
         transform: scale(1);
     }
     50% {
-        transform: scale(1.03);
+        transform: scale(1.02);
     }
 }
 
 .subtitle {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: var(--pink-dark);
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     font-weight: 600;
 }
 
@@ -305,13 +317,13 @@ body {
 
 /* Buttons with Bubu cursor */
 .btn {
-    padding: 15px 40px;
-    font-size: 1.2rem;
+    padding: 14px 38px;
+    font-size: 1.15rem;
     font-family: 'Quicksand', sans-serif;
     font-weight: 700;
     border: none;
     border-radius: 50px;
-    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="18" r="12" fill="%23E8E8E8"/><circle cx="6" cy="8" r="5" fill="%23E8E8E8"/><circle cx="26" cy="8" r="5" fill="%23E8E8E8"/><circle cx="6" cy="8" r="3" fill="%23FFB6C1"/><circle cx="26" cy="8" r="3" fill="%23FFB6C1"/><circle cx="11" cy="15" r="2.5" fill="%23333"/><circle cx="21" cy="15" r="2.5" fill="%23333"/><circle cx="11.5" cy="14" r="1" fill="%23fff"/><circle cx="21.5" cy="14" r="1" fill="%23fff"/><ellipse cx="16" cy="20" rx="2" ry="1.5" fill="%23333"/><circle cx="8" cy="21" r="3" fill="%23FFB6C1" opacity="0.6"/><circle cx="24" cy="21" r="3" fill="%23FFB6C1" opacity="0.6"/><path d="M 0 0 L 3 4" stroke="%23FF69B4" stroke-width="2" stroke-linecap="round"/></svg>') 1 1, pointer;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="18" r="13" fill="%23FFFEF8" stroke="%23E8E0D8" stroke-width="0.5"/><circle cx="7" cy="7" r="4" fill="%234A3728"/><circle cx="25" cy="7" r="4" fill="%234A3728"/><circle cx="11" cy="15" r="2" fill="%232D2016"/><circle cx="21" cy="15" r="2" fill="%232D2016"/><path d="M 14 20 Q 16 18 18 20" stroke="%234A3728" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M 16 20 L 16 22" stroke="%234A3728" stroke-width="1" fill="none"/><ellipse cx="16" cy="24" rx="2.5" ry="1.5" fill="%23E8A0A0"/><circle cx="6" cy="20" r="3" fill="%23F5B5B5" opacity="0.8"/><circle cx="26" cy="20" r="3" fill="%23F5B5B5" opacity="0.8"/><circle cx="1" cy="1" r="1.5" fill="%23FF69B4"/></svg>') 1 1, pointer;
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
@@ -377,7 +389,7 @@ body {
     background: linear-gradient(135deg, #A0A0A0 0%, #808080 100%);
     color: #fff;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: all 0.15s ease-out;
+    transition: all 0.2s ease-out;
 }
 
 .btn-no:hover {
@@ -386,7 +398,7 @@ body {
 
 /* Success Page Styles */
 .success-card {
-    max-width: 700px;
+    max-width: 650px;
     animation: successAppear 0.8s ease-out;
 }
 
@@ -405,7 +417,7 @@ body {
 }
 
 .success-title {
-    font-size: 3.5rem;
+    font-size: 3.2rem;
     color: var(--pink-darkest);
     animation: celebrateTitle 0.5s ease-out;
 }
@@ -423,16 +435,16 @@ body {
 }
 
 .success-subtitle {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     color: var(--pink-dark);
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .video-container {
     position: relative;
     width: 100%;
     padding-bottom: 56.25%;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 10px 40px var(--shadow-deep);
@@ -449,49 +461,11 @@ body {
     border-radius: 16px;
 }
 
-/* Video fallback styling */
-.video-fallback {
-    display: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, var(--pink-darkest), var(--purple-deep));
-    border-radius: 16px;
-    justify-content: center;
-    align-items: center;
-}
-
-.video-fallback.show {
-    display: flex;
-}
-
-.fallback-content {
-    text-align: center;
-    color: white;
-}
-
-.fallback-content p {
-    font-family: 'Caveat', cursive;
-    font-size: 1.5rem;
-    margin-top: 15px;
-}
-
-.bubu-dudu-celebration {
-    animation: celebrationBounce 1s ease-in-out infinite;
-}
-
-@keyframes celebrationBounce {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-}
-
 .celebration-text {
     font-family: 'Caveat', cursive;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     color: var(--pink-darkest);
-    margin: 20px 0;
+    margin: 15px 0;
     animation: heartbeat 1s ease-in-out infinite;
 }
 
@@ -500,22 +474,26 @@ body {
         transform: scale(1);
     }
     25% {
-        transform: scale(1.1);
+        transform: scale(1.08);
     }
     50% {
         transform: scale(1);
     }
     75% {
-        transform: scale(1.1);
+        transform: scale(1.08);
     }
 }
 
-.success-bubu-dudu {
-    margin-top: 15px;
-    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+.success-gif-container {
+    margin-top: 10px;
 }
 
-.success-bubu-dudu svg {
+.success-gif {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 15px;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
     animation: characterBounce 2s ease-in-out infinite;
 }
 
@@ -533,43 +511,47 @@ body {
 /* Responsive Design */
 @media (max-width: 600px) {
     .card {
-        padding: 30px 25px;
+        padding: 25px 20px;
         margin: 10px;
     }
     
     .title {
-        font-size: 2.2rem;
+        font-size: 2rem;
     }
     
     .subtitle {
-        font-size: 1rem;
+        font-size: 0.95rem;
     }
     
     .btn {
-        padding: 12px 30px;
+        padding: 12px 28px;
         font-size: 1rem;
     }
     
-    .floating-gif, .floating-bubu {
-        width: 50px;
-        height: 50px;
-    }
-    
-    .bubu-character, .dudu-character {
+    .floating-gif {
         width: 60px;
-        height: 75px;
+        height: 60px;
     }
     
-    .heart-between {
-        font-size: 20px;
+    .main-bubu-image {
+        width: 130px;
+        height: 130px;
     }
     
     .success-title {
-        font-size: 2.5rem;
+        font-size: 2.3rem;
     }
     
     .celebration-text {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
+    }
+    
+    .start-image {
+        width: 180px;
+    }
+    
+    .start-text {
+        font-size: 1.8rem;
     }
 }
 
@@ -577,10 +559,10 @@ body {
 .card::after {
     content: '✨';
     position: absolute;
-    font-size: 28px;
+    font-size: 26px;
     animation: twinkle 2s ease-in-out infinite;
-    top: -18px;
-    right: -18px;
+    top: -15px;
+    right: -15px;
 }
 
 @keyframes twinkle {
@@ -598,9 +580,9 @@ body {
 .card-inner::before {
     content: '💖';
     position: absolute;
-    font-size: 24px;
-    top: -35px;
-    left: -25px;
+    font-size: 22px;
+    top: -30px;
+    left: -20px;
     animation: twinkle 2.5s ease-in-out infinite;
     animation-delay: 0.5s;
 }
